@@ -1,0 +1,3530 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUEST MASTER - Ultimate RPG</title>
+
+<style>
+/* =========================================
+   1. 見た目（CSS）
+========================================= */
+
+:root {
+    --gold: #e8c16f;
+    --gold2: #a87935;
+    --bg: #0c1421;
+    --panel: #1d2b3e;
+    --panel2: #152235;
+    --border: #65738a;
+    --text: #f4efe4;
+    --muted: #b6c1cf;
+    --red: #ff8585;
+    --green: #8cdaa5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 12px 45px;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #384966 0%, transparent 55%),
+        linear-gradient(145deg, #111d30, #080e19);
+    color: var(--text);
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f4cf7b;
+    outline-offset: 3px;
+}
+
+.app {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* ヘッダー */
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+    border-bottom: 1px solid var(--gold2);
+    margin-bottom: 22px;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 6vw, 48px);
+    letter-spacing: 5px;
+    margin: 0;
+    text-shadow: 0 0 20px #c3924c88;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 9px;
+}
+
+.header-message {
+    font-size: 13px;
+    color: #d4c39c;
+    margin-top: 15px;
+}
+
+/* 共通パネル */
+
+.panel {
+    background: linear-gradient(145deg, #26364c, #192638);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px #0005;
+    min-width: 0;
+}
+
+.panel-title {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #74613e;
+    padding-bottom: 11px;
+    margin: 0 0 16px;
+}
+
+.small-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   プレイヤー・キャラクター
+========================================= */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 15px;
+}
+
+.character-panel {
+    text-align: center;
+    background:
+        radial-gradient(circle at center 35%, #69799555, transparent 65%),
+        linear-gradient(145deg, #293b53, #182438);
+    overflow: hidden;
+}
+
+.hero-svg {
+    display: block;
+    width: 100%;
+    max-width: 270px;
+    height: 245px;
+    margin: auto;
+    filter: drop-shadow(0 10px 12px #0008);
+}
+
+.hero-name {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.hero-job {
+    color: #d3dbe5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.hero-title {
+    display: inline-block;
+    color: #f1d18c;
+    background: #111e2e;
+    border: 1px solid #8b7144;
+    border-radius: 20px;
+    padding: 5px 13px;
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+.gear-badges {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+}
+
+.gear-badge {
+    background: #101b2b;
+    border: 1px solid #655d49;
+    border-radius: 20px;
+    padding: 6px 9px;
+    font-size: 10px;
+    color: #f0d8a3;
+}
+
+/* ステータス */
+
+.level-number {
+    font-size: 35px;
+    color: var(--gold);
+    font-weight: bold;
+    margin: 5px 0 15px;
+}
+
+.exp-bar {
+    height: 15px;
+    background: #0b1421;
+    border: 1px solid #877044;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.exp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #a7762d, #ffe19a);
+    transition: width .6s;
+}
+
+.exp-info {
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-top: 19px;
+}
+
+.stat-box {
+    background: #111e2e;
+    border: 1px solid #45546a;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.stat-value {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.gold-value {
+    color: #f4d36f;
+}
+
+.skill-point-value {
+    color: #a6d5ff;
+}
+
+/* =========================================
+   職業選択
+========================================= */
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.job-card {
+    background: #142235;
+    border: 1px solid #56657a;
+    border-radius: 8px;
+    padding: 13px 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+.job-card.selected {
+    border: 2px solid var(--gold);
+    background: #37445a;
+    box-shadow: 0 0 14px #e3b75b33;
+}
+
+.job-icon {
+    font-size: 34px;
+    margin-bottom: 9px;
+}
+
+.job-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.job-description {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 7px 0;
+}
+
+.job-card button {
+    width: 100%;
+    margin-top: 7px;
+    padding: 8px 4px;
+}
+
+/* =========================================
+   ログインボーナス
+========================================= */
+
+.login-panel {
+    background:
+        radial-gradient(ellipse at right, #72552d44, transparent 60%),
+        linear-gradient(145deg, #26364a, #182538);
+    border-color: #b28b4d;
+}
+
+.login-reward {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.login-number {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.login-rewards {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    color: #f0d28d;
+    font-size: 13px;
+}
+
+.login-button {
+    background: linear-gradient(135deg, #a47b38, #6f4a24);
+    color: white;
+    border-color: #f3d083;
+    padding: 12px 20px;
+}
+
+.login-button.claimed {
+    background: #354354;
+    border-color: #647286;
+    color: #c1ccd8;
+    cursor: default;
+}
+
+/* =========================================
+   ボスバトル
+========================================= */
+
+.boss-panel {
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #713b4455, transparent 68%),
+        linear-gradient(145deg, #293044, #171c29);
+    border-color: #91604f;
+}
+
+.boss-heading {
+    color: #edbd91;
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    font-size: 21px;
+}
+
+.boss-stage {
+    min-height: 190px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.boss-icon {
+    font-size: 95px;
+    line-height: 1.4;
+    filter: drop-shadow(0 8px 15px #0009);
+    transition: .3s;
+}
+
+.boss-icon.hit {
+    animation: bossHit .4s;
+}
+
+@keyframes bossHit {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-7deg); }
+    40% { transform: translateX(10px) rotate(7deg); }
+    70% { transform: scale(.85); }
+}
+
+.boss-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #f2d0a1;
+}
+
+.boss-description {
+    color: #c1b8bb;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.boss-hp-outer {
+    width: min(400px, 90%);
+    height: 17px;
+    border-radius: 20px;
+    border: 1px solid #9e6d65;
+    background: #25151d;
+    overflow: hidden;
+    margin: 13px auto 5px;
+}
+
+.boss-hp-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #9c263e, #e96d69);
+    transition: width .6s;
+}
+
+.boss-hp-text {
+    font-size: 12px;
+    color: #e5c4b5;
+}
+
+.boss-message {
+    color: var(--gold);
+    font-size: 13px;
+    min-height: 23px;
+    margin-top: 12px;
+}
+
+.boss-banner {
+    position: absolute;
+    z-index: 5;
+    top: 15px;
+    left: 0;
+    right: 0;
+    color: #ffe6a9;
+    font-size: 22px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 20px #ffb536;
+}
+
+.boss-banner.show {
+    animation: bossBanner 1.3s forwards;
+}
+
+@keyframes bossBanner {
+    0% { opacity: 0; transform: scale(.5); }
+    30% { opacity: 1; transform: scale(1.2); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* 戦闘ダメージ */
+
+.damage {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe18c;
+    font-size: 29px;
+    font-weight: bold;
+    z-index: 8;
+    text-shadow: 0 3px 7px #000;
+    pointer-events: none;
+    animation: damageFloat 1s forwards;
+}
+
+@keyframes damageFloat {
+    0% { opacity: 0; transform: translate(-50%, 20px) scale(.5); }
+    25% { opacity: 1; transform: translate(-50%, -5px) scale(1.25); }
+    100% { opacity: 0; transform: translate(-50%, -75px); }
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f8d47b;
+    z-index: 9;
+    pointer-events: none;
+    animation: particleFly .9s forwards;
+}
+
+@keyframes particleFly {
+    from { opacity: 1; transform: translate(0, 0) scale(1); }
+    to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0);
+    }
+}
+
+/* =========================================
+   クエストフォーム
+========================================= */
+
+.form-area {
+    display: grid;
+    gap: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 10px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px;
+    color: white;
+    background: #111d2c;
+    border: 1px solid #66768b;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #aab5c2;
+}
+
+button {
+    min-height: 42px;
+    color: #f6e5c4;
+    background: #34465d;
+    border: 1px solid #927747;
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    background: #586b82;
+    border-color: var(--gold);
+}
+
+button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+.primary-button {
+    color: white;
+    font-size: 15px;
+    background: linear-gradient(135deg, #a47a39, #694820);
+    border-color: #f1d084;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #bf9246, #88602c);
+}
+
+/* =========================================
+   クエスト一覧
+========================================= */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.filter-area {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.filter-button.active {
+    background: #94713b;
+    border-color: #e6c77d;
+}
+
+.quest-card {
+    background: #152235;
+    border: 1px solid #526076;
+    border-left: 4px solid #c9a052;
+    border-radius: 7px;
+    padding: 13px;
+    margin-bottom: 11px;
+}
+
+.quest-card.done {
+    opacity: .65;
+    border-left-color: #70b58c;
+}
+
+.quest-row {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+}
+
+.quest-check {
+    width: 22px;
+    height: 22px;
+    min-height: auto;
+    margin-top: 2px;
+    accent-color: #d4ad5b;
+    flex-shrink: 0;
+}
+
+.quest-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.quest-name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.done .quest-name {
+    text-decoration: line-through;
+    color: #bbc3cb;
+}
+
+.quest-meta {
+    color: #b9c2cf;
+    font-size: 12px;
+    margin-top: 7px;
+    line-height: 1.9;
+}
+
+.reward-tag {
+    display: inline-block;
+    background: #493a23;
+    color: #f2d485;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.difficulty-easy { color: #a3e5b5; }
+.difficulty-normal { color: #f3d485; }
+.difficulty-hard { color: #ff9999; }
+
+.deadline-danger { color: #ff9292; font-weight: bold; }
+.deadline-near { color: #ffd47d; font-weight: bold; }
+.deadline-safe { color: #a5ddb3; }
+
+.quest-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.delete-button {
+    background: #482d34;
+    color: #ffc0c0;
+    border-color: #81545d;
+}
+
+/* =========================================
+   スキルツリー
+========================================= */
+
+.skill-tree {
+    display: grid;
+    gap: 11px;
+}
+
+.skill-card {
+    position: relative;
+    background: #132135;
+    border: 1px solid #62718a;
+    border-radius: 8px;
+    padding: 13px;
+}
+
+.skill-card.learned {
+    border-color: #c9a55f;
+    background: linear-gradient(135deg, #393a36, #19283b);
+}
+
+.skill-card.locked {
+    opacity: .65;
+}
+
+.skill-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-icon {
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.skill-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-name {
+    color: #efd28e;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.skill-description {
+    color: #b6c1ce;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 4px;
+}
+
+.skill-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 11px;
+}
+
+.skill-cost {
+    color: #b5d9ff;
+    font-size: 11px;
+}
+
+/* =========================================
+   装備・ショップ
+========================================= */
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.equipped-box {
+    background: #122034;
+    border: 1px solid #75654a;
+    border-radius: 7px;
+    text-align: center;
+    padding: 11px 5px;
+    min-width: 0;
+}
+
+.equipped-icon {
+    font-size: 27px;
+    display: block;
+    margin: 7px 0;
+}
+
+.equipped-name {
+    color: #eed7a4;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 0;
+    border-bottom: 1px solid #49576b;
+}
+
+.item-icon {
+    font-size: 27px;
+    width: 35px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-name {
+    font-size: 12px;
+    color: #f0d69e;
+    font-weight: bold;
+}
+
+.item-description {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.item-row button {
+    padding: 7px;
+    min-height: 36px;
+    flex-shrink: 0;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.shop-card {
+    background: #142236;
+    border: 1px solid #5a6b81;
+    border-radius: 8px;
+    padding: 11px 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+.shop-icon {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.shop-name {
+    font-size: 12px;
+    color: #f0d59c;
+    font-weight: bold;
+}
+
+.shop-description {
+    color: #b5c1cf;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 7px 0;
+}
+
+.shop-price {
+    color: #f5d77f;
+    font-size: 12px;
+    margin: 7px 0;
+}
+
+.shop-card button {
+    width: 100%;
+    padding: 8px 4px;
+}
+
+/* =========================================
+   履歴・通知
+========================================= */
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 0;
+    border-bottom: 1px solid #4a596b;
+    color: #d2d9e1;
+    font-size: 11px;
+}
+
+.history-name {
+    overflow-wrap: anywhere;
+}
+
+.history-reward {
+    color: #f1d07b;
+    white-space: nowrap;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 24px 5px;
+    color: #b5c0ce;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    visibility: hidden;
+    background: #18283e;
+    border: 1px solid var(--gold);
+    color: #ffe4a6;
+    border-radius: 8px;
+    padding: 13px 20px;
+    text-align: center;
+    font-size: 13px;
+    width: max-content;
+    max-width: 90%;
+    z-index: 300;
+    box-shadow: 0 5px 25px #0009;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================
+   レベルアップ演出
+========================================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: #050b16e8;
+    z-index: 500;
+}
+
+.overlay.show {
+    display: flex;
+    animation: fadeIn .3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.overlay-card {
+    width: min(420px, 100%);
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #3d506b, #19283f);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 0 50px #d2a54d66;
+    animation: cardIn .55s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+@keyframes cardIn {
+    from { transform: scale(.4) rotate(-8deg); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.overlay-icon {
+    font-size: 63px;
+    animation: iconGlow 1s infinite alternate;
+}
+
+@keyframes iconGlow {
+    from { filter: drop-shadow(0 0 5px #e9c06c); }
+    to { filter: drop-shadow(0 0 25px #ffdf91); }
+}
+
+.overlay-title {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    font-size: 29px;
+    margin: 15px 0;
+}
+
+.overlay-level {
+    font-size: 39px;
+    font-weight: bold;
+}
+
+.overlay-description {
+    color: #d4deea;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 15px 0 23px;
+}
+
+.overlay-card button {
+    min-width: 180px;
+}
+
+@media (max-width: 720px) {
+    .profile-grid,
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px 8px 35px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .job-grid {
+        gap: 6px;
+    }
+
+    .job-card {
+        padding: 10px 5px;
+    }
+
+    .job-description {
+        font-size: 9px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     2. 画面の部品（HTML）
+========================================= -->
+
+<div class="app">
+
+<header>
+    <h1 class="logo">QUEST MASTER</h1>
+    <div class="subtitle">ULTIMATE ADVENTURE EDITION</div>
+    <div class="header-message">
+        ⚔ 日常を攻略し、伝説の冒険者となれ ⚔
+    </div>
+</header>
+
+<main>
+
+<!-- プレイヤー情報 -->
+
+<section class="profile-grid">
+
+    <div class="panel character-panel">
+
+        <h2 class="panel-title">CHARACTER</h2>
+
+        <!-- キャラクターイラストはSVGで描画 -->
+        <svg class="hero-svg" viewBox="0 0 260 270"
+             role="img" aria-label="冒険者のキャラクター">
+
+            <defs>
+                <linearGradient id="heroArmor" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f0e5d0"/>
+                    <stop offset="55%" stop-color="#8295a9"/>
+                    <stop offset="100%" stop-color="#34485e"/>
+                </linearGradient>
+
+                <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff0a6"/>
+                    <stop offset="55%" stop-color="#d6aa59"/>
+                    <stop offset="100%" stop-color="#805528"/>
+                </linearGradient>
+
+                <radialGradient id="heroAura">
+                    <stop offset="0%" stop-color="#e4c17d" stop-opacity=".38"/>
+                    <stop offset="100%" stop-color="#526f9b" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <circle cx="130" cy="135" r="120" fill="url(#heroAura)"/>
+
+            <!-- マント -->
+            <path d="M89 101 Q56 115 60 183 L39 261
+                     Q131 282 221 261 L199 180
+                     Q204 116 170 101 Z"
+                  fill="#782a40" stroke="#b78467" stroke-width="3"/>
+
+            <!-- 足 -->
+            <path d="M94 194 L86 247 L116 252 L130 202 Z"
+                  fill="#526276" stroke="#d3b778" stroke-width="3"/>
+            <path d="M137 202 L147 252 L178 247 L168 194 Z"
+                  fill="#526276" stroke="#d3b778" stroke-width="3"/>
+
+            <path d="M82 246 L119 247 L119 263 L75 266 Z"
+                  fill="#273c51" stroke="#cba65b" stroke-width="3"/>
+            <path d="M145 247 L181 244 L189 264 L146 265 Z"
+                  fill="#273c51" stroke="#cba65b" stroke-width="3"/>
+
+            <!-- 鎧 -->
+            <path d="M91 107 Q130 88 169 107
+                     L184 190 Q130 214 76 190 Z"
+                  fill="url(#heroArmor)"
+                  stroke="#e1c486" stroke-width="3"/>
+
+            <path d="M102 120 L130 140 L158 120
+                     L164 182 L130 199 L96 182 Z"
+                  fill="#415b78"
+                  stroke="#d4ae63" stroke-width="3"/>
+
+            <path d="M130 140 L130 193"
+                  stroke="#ecd18a" stroke-width="4"/>
+
+            <!-- 肩 -->
+            <path d="M88 108 Q55 99 54 142 L89 162 L107 128 Z"
+                  fill="url(#heroArmor)"
+                  stroke="#d9b96e" stroke-width="3"/>
+
+            <path d="M172 108 Q205 99 206 142 L171 162 L153 128 Z"
+                  fill="url(#heroArmor)"
+                  stroke="#d9b96e" stroke-width="3"/>
+
+            <!-- 首 -->
+            <rect x="112" y="85" width="36" height="31" rx="8"
+                  fill="#8c9bab"/>
+
+            <!-- 頭 -->
+            <path d="M88 80 Q88 17 130 17
+                     Q172 17 172 80 L159 104 L101 104 Z"
+                  fill="url(#heroArmor)"
+                  stroke="#e4c98d" stroke-width="4"/>
+
+            <path d="M91 68 Q130 45 169 68 L168 81 L92 81 Z"
+                  fill="#273b56" stroke="#dcb96c" stroke-width="3"/>
+
+            <path d="M105 83 L155 83 L149 98 L111 98 Z"
+                  fill="#0f1929"/>
+
+            <path d="M112 90 L124 92 L117 96 Z" fill="#f1ce75"/>
+            <path d="M136 92 L148 90 L142 96 Z" fill="#f1ce75"/>
+
+            <path d="M118 18 L130 2 L142 18 L130 27 Z"
+                  fill="url(#heroGold)" stroke="#fff0b8" stroke-width="2"/>
+
+            <circle cx="130" cy="157" r="7"
+                    fill="#ffe6a0" stroke="#94703b" stroke-width="3"/>
+
+            <!-- 職業を表す武器アイコン -->
+            <text id="hero-symbol"
+                  x="208" y="73"
+                  font-size="42"
+                  text-anchor="middle">⚔</text>
+
+        </svg>
+
+        <div class="hero-name">THE ADVENTURER</div>
+        <div class="hero-job" id="hero-job">戦士</div>
+        <div class="hero-title" id="hero-title">見習い冒険者</div>
+
+        <div class="gear-badges">
+            <span class="gear-badge" id="weapon-badge">🗡️ 武器なし</span>
+            <span class="gear-badge" id="armor-badge">🛡️ 防具なし</span>
+            <span class="gear-badge" id="accessory-badge">💍 装飾品なし</span>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2 class="panel-title">PLAYER STATUS</h2>
+
+        <div class="small-label">ADVENTURE LEVEL</div>
+        <div class="level-number" id="level">Lv.1</div>
+
+        <div class="small-label">EXPERIENCE</div>
+
+        <div class="exp-bar">
+            <div class="exp-fill" id="exp-fill"></div>
+        </div>
+
+        <div class="exp-info" id="exp-info">0 / 100 XP</div>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <div class="small-label">⚔ 攻撃力</div>
+                <div class="stat-value" id="attack">5</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="small-label">🛡 防御力</div>
+                <div class="stat-value" id="defense">3</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="small-label">💰 ゴールド</div>
+                <div class="stat-value gold-value" id="gold">60</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="small-label">⭐ スキルポイント</div>
+                <div class="stat-value skill-point-value" id="skill-points">0</div>
+            </div>
+
+        </div>
+
+        <p class="muted" id="status-message">
+            クエストを達成して経験値を獲得しよう。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 職業選択 -->
+
+<section class="panel">
+
+    <h2 class="panel-title">⚔ CLASS SELECTION</h2>
+
+    <p class="muted">
+        自分の戦闘スタイルに合った職業を選ぼう。
+        初回選択は無料。職業変更には100ゴールドが必要です。
+        職業ごとのスキル習得状況は保存されます。
+    </p>
+
+    <div class="job-grid" id="job-grid"></div>
+
+    <div style="margin-top:12px;">
+        <button class="primary-button" id="change-job-button">
+            この職業を選択する
+        </button>
+    </div>
+
+</section>
+
+<!-- デイリーログイン -->
+
+<section class="panel login-panel">
+
+    <h2 class="panel-title">🎁 DAILY LOGIN BONUS</h2>
+
+    <div class="login-reward">
+
+        <div>
+            <div class="small-label">連続ログイン日数</div>
+            <div class="login-number" id="login-streak">0 DAYS</div>
+        </div>
+
+        <div>
+            <div class="small-label">今日のログイン報酬</div>
+            <div class="login-rewards" id="login-preview">
+                ⭐ +10 XP　💰 +20 G
+            </div>
+        </div>
+
+    </div>
+
+    <p class="muted" id="login-message">
+        ログインボーナスを受け取って冒険を始めよう！
+    </p>
+
+    <button class="login-button" id="login-button">
+        🎁 ログインボーナスを受け取る
+    </button>
+
+</section>
+
+<!-- ボス戦 -->
+
+<section class="panel boss-panel">
+
+    <h2 class="panel-title">🔥 BOSS RAID</h2>
+
+    <div class="boss-heading">THE FINAL CHALLENGE</div>
+
+    <div class="boss-stage" id="boss-stage">
+
+        <div class="boss-banner" id="boss-banner">
+            BOSS DEFEATED!
+        </div>
+
+        <div class="boss-icon" id="boss-icon">🐉</div>
+
+        <div class="boss-name" id="boss-name">ドラゴン</div>
+
+        <div class="boss-description" id="boss-description">
+            古代の力を宿した強大な魔物
+        </div>
+
+        <div class="boss-hp-outer">
+            <div class="boss-hp-fill" id="boss-hp-fill"></div>
+        </div>
+
+        <div class="boss-hp-text" id="boss-hp-text">
+            120 / 120 HP
+        </div>
+
+    </div>
+
+    <div class="boss-message" id="boss-message" aria-live="polite">
+        クエストを達成するとボスに攻撃できます！
+    </div>
+
+    <p class="muted">
+        クエストの難易度と冒険者の攻撃力に応じてダメージが増加します。
+        ボスを倒すと特別報酬を獲得！
+    </p>
+
+</section>
+
+<!-- クエスト追加 -->
+
+<section class="panel">
+
+    <h2 class="panel-title">📜 QUEST ACCEPTANCE</h2>
+
+    <div class="form-area">
+
+        <div class="field">
+            <label for="quest-input">クエスト名</label>
+            <input id="quest-input"
+                   type="text"
+                   maxlength="100"
+                   placeholder="例：数学の課題を終わらせる"
+                   aria-label="クエスト名">
+        </div>
+
+        <div class="form-row">
+
+            <div class="field">
+                <label for="difficulty">難易度</label>
+                <select id="difficulty">
+                    <option value="easy">EASY / 15 XP・8 G</option>
+                    <option value="normal" selected>NORMAL / 30 XP・15 G</option>
+                    <option value="hard">HARD / 55 XP・28 G</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="deadline">期限（任意）</label>
+                <input type="date" id="deadline">
+            </div>
+
+        </div>
+
+        <button class="primary-button" id="add-button">
+            ＋ クエストを受注する
+        </button>
+
+    </div>
+
+</section>
+
+<!-- クエストとスキル -->
+
+<div class="main-grid">
+
+    <section class="panel">
+
+        <h2 class="panel-title">📜 QUEST BOARD</h2>
+
+        <div class="filter-area">
+
+            <button class="filter-button active" data-filter="all">
+                すべて
+            </button>
+
+            <button class="filter-button" data-filter="active">
+                未完了
+            </button>
+
+            <button class="filter-button" data-filter="completed">
+                達成済み
+            </button>
+
+        </div>
+
+        <div id="quest-list"></div>
+
+        <div class="empty-message" id="quest-empty">
+            クエストはまだありません。<br>
+            新しい冒険を始めよう！
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="panel-title">🌟 SKILL TREE</h2>
+
+        <div class="small-label">
+            AVAILABLE SKILL POINTS
+        </div>
+
+        <div class="level-number" style="font-size:25px;"
+             id="skill-points-large">0 SP</div>
+
+        <p class="muted" id="skill-description">
+            レベルアップしてスキルポイントを獲得しよう。
+        </p>
+
+        <div class="skill-tree" id="skill-tree"></div>
+
+    </section>
+
+</div>
+
+<!-- 装備 -->
+
+<section class="panel">
+
+    <h2 class="panel-title">🛡 EQUIPMENT</h2>
+
+    <div class="small-label" style="margin-bottom:12px;">
+        CURRENT EQUIPMENT
+    </div>
+
+    <div class="equipment-grid" id="equipment-grid"></div>
+
+    <div class="small-label" style="margin:20px 0 8px;">
+        INVENTORY
+    </div>
+
+    <div id="inventory-list"></div>
+
+</section>
+
+<!-- ショップ -->
+
+<section class="panel">
+
+    <h2 class="panel-title">🏪 EQUIPMENT SHOP</h2>
+
+    <p class="muted">
+        ゴールドを使って装備を購入しよう。
+        装備すると攻撃力や防御力が上がります。
+    </p>
+
+    <div class="shop-grid" id="shop-grid"></div>
+
+</section>
+
+<!-- 履歴 -->
+
+<section class="panel">
+
+    <h2 class="panel-title">🏆 ADVENTURE HISTORY</h2>
+
+    <div id="history-list"></div>
+
+</section>
+
+</main>
+
+<footer style="text-align:center;color:#8793a5;font-size:11px;padding:22px;">
+    QUEST MASTER · ULTIMATE ADVENTURE EDITION
+</footer>
+
+</div>
+
+<!-- 通知 -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- レベルアップ画面 -->
+
+<div class="overlay"
+     id="level-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="level-overlay-title">
+
+    <div class="overlay-card">
+
+        <div class="overlay-icon">👑</div>
+
+        <div class="overlay-title" id="level-overlay-title">
+            LEVEL UP!
+        </div>
+
+        <div class="overlay-level" id="level-overlay-number">
+            Lv.2
+        </div>
+
+        <div class="overlay-description" id="level-overlay-description">
+            新しい力を手に入れた！<br>
+            スキルポイントを獲得しました。
+        </div>
+
+        <button class="primary-button" id="close-level-overlay">
+            冒険を続ける
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     3. 動き（JavaScript）
+========================================= -->
+
+<script>
+
+/* =========================================
+   ゲームの基本設定
+========================================= */
+
+// 保存データの名前
+const STORAGE_KEY = "questMasterUltimate";
+
+// 職業データ
+const jobs = {
+    warrior: {
+        name: "戦士",
+        icon: "⚔️",
+        symbol: "⚔",
+        attack: 7,
+        defense: 6,
+        description: "攻撃と防御のバランスに優れた戦闘職。",
+        bonus: "基礎攻撃+7 / 防御+6"
+    },
+
+    mage: {
+        name: "魔法使い",
+        icon: "🔮",
+        symbol: "✦",
+        attack: 11,
+        defense: 2,
+        description: "高い攻撃力を持つ魔法の専門家。",
+        bonus: "基礎攻撃+11 / 防御+2"
+    },
+
+    ranger: {
+        name: "弓使い",
+        icon: "🏹",
+        symbol: "➶",
+        attack: 9,
+        defense: 4,
+        description: "攻撃と回避を得意とする遠距離職。",
+        bonus: "基礎攻撃+9 / 防御+4"
+    }
+};
+
+// クエストの報酬
+const rewards = {
+    easy: {
+        xp: 15,
+        gold: 8,
+        damage: 5,
+        name: "EASY"
+    },
+    normal: {
+        xp: 30,
+        gold: 15,
+        damage: 15,
+        name: "NORMAL"
+    },
+    hard: {
+        xp: 55,
+        gold: 28,
+        damage: 30,
+        name: "HARD"
+    }
+};
+
+// スキルツリー
+const skillTrees = {
+    warrior: [
+        {
+            id: "w_power",
+            name: "強撃",
+            icon: "⚔️",
+            cost: 1,
+            requires: [],
+            attack: 5,
+            defense: 0,
+            description: "攻撃力を5上昇させる。"
+        },
+        {
+            id: "w_guard",
+            name: "鉄壁",
+            icon: "🛡️",
+            cost: 1,
+            requires: [],
+            attack: 0,
+            defense: 5,
+            description: "防御力を5上昇させる。"
+        },
+        {
+            id: "w_master",
+            name: "剣聖",
+            icon: "🔥",
+            cost: 2,
+            requires: ["w_power"],
+            attack: 10,
+            defense: 0,
+            description: "攻撃力をさらに10上昇させる。"
+        },
+        {
+            id: "w_fortress",
+            name: "不落の要塞",
+            icon: "🏰",
+            cost: 2,
+            requires: ["w_guard"],
+            attack: 0,
+            defense: 10,
+            description: "防御力をさらに10上昇させる。"
+        }
+    ],
+
+    mage: [
+        {
+            id: "m_fire",
+            name: "炎の魔術",
+            icon: "🔥",
+            cost: 1,
+            requires: [],
+            attack: 6,
+            defense: 0,
+            description: "攻撃力を6上昇させる。"
+        },
+        {
+            id: "m_barrier",
+            name: "魔力障壁",
+            icon: "🔮",
+            cost: 1,
+            requires: [],
+            attack: 0,
+            defense: 5,
+            description: "防御力を5上昇させる。"
+        },
+        {
+            id: "m_meteor",
+            name: "流星魔法",
+            icon: "☄️",
+            cost: 2,
+            requires: ["m_fire"],
+            attack: 12,
+            defense: 0,
+            description: "攻撃力をさらに12上昇させる。"
+        },
+        {
+            id: "m_aegis",
+            name: "ルーン結界",
+            icon: "✨",
+            cost: 2,
+            requires: ["m_barrier"],
+            attack: 0,
+            defense: 10,
+            description: "防御力をさらに10上昇させる。"
+        }
+    ],
+
+    ranger: [
+        {
+            id: "r_aim",
+            name: "精密射撃",
+            icon: "🏹",
+            cost: 1,
+            requires: [],
+            attack: 6,
+            defense: 0,
+            description: "攻撃力を6上昇させる。"
+        },
+        {
+            id: "r_evasion",
+            name: "身かわし",
+            icon: "💨",
+            cost: 1,
+            requires: [],
+            attack: 0,
+            defense: 5,
+            description: "防御力を5上昇させる。"
+        },
+        {
+            id: "r_rapid",
+            name: "連射術",
+            icon: "🎯",
+            cost: 2,
+            requires: ["r_aim"],
+            attack: 12,
+            defense: 0,
+            description: "攻撃力をさらに12上昇させる。"
+        },
+        {
+            id: "r_shadow",
+            name: "影歩き",
+            icon: "🌙",
+            cost: 2,
+            requires: ["r_evasion"],
+            attack: 0,
+            defense: 10,
+            description: "防御力をさらに10上昇させる。"
+        }
+    ]
+};
+
+// モンスターとボス
+const bosses = [
+    {
+        name: "闇のドラゴン",
+        icon: "🐉",
+        description: "古代の闇の力を宿す竜。"
+    },
+    {
+        name: "魔王の巨人",
+        icon: "👹",
+        description: "巨大な体を持つ恐ろしい魔物。"
+    },
+    {
+        name: "深淵の魔獣",
+        icon: "🐺",
+        description: "暗黒の森を支配する魔獣。"
+    },
+    {
+        name: "冥界の番人",
+        icon: "💀",
+        description: "古代遺跡を守る謎の存在。"
+    },
+    {
+        name: "炎獄の王",
+        icon: "🔥",
+        description: "灼熱の力を支配する強大な王。"
+    }
+];
+
+// 装備品
+const equipment = [
+    {
+        id: "sword1",
+        name: "旅人の剣",
+        slot: "weapon",
+        slotName: "武器",
+        icon: "🗡️",
+        attack: 2,
+        defense: 0,
+        price: 0,
+        description: "冒険の始まりを支える剣。"
+    },
+    {
+        id: "armor1",
+        name: "旅人の鎧",
+        slot: "armor",
+        slotName: "防具",
+        icon: "🛡️",
+        attack: 0,
+        defense: 2,
+        price: 0,
+        description: "初心者向けの軽い鎧。"
+    },
+    {
+        id: "sword2",
+        name: "鉄の剣",
+        slot: "weapon",
+        slotName: "武器",
+        icon: "⚔️",
+        attack: 5,
+        defense: 0,
+        price: 45,
+        description: "攻撃力+5"
+    },
+    {
+        id: "armor2",
+        name: "騎士の鎧",
+        slot: "armor",
+        slotName: "防具",
+        icon: "🛡️",
+        attack: 0,
+        defense: 5,
+        price: 50,
+        description: "防御力+5"
+    },
+    {
+        id: "sword3",
+        name: "炎の魔剣",
+        slot: "weapon",
+        slotName: "武器",
+        icon: "🔥",
+        attack: 10,
+        defense: 0,
+        price: 120,
+        description: "強力な炎の剣。攻撃力+10"
+    },
+    {
+        id: "armor3",
+        name: "竜鱗の鎧",
+        slot: "armor",
+        slotName: "防具",
+        icon: "🐉",
+        attack: 0,
+        defense: 10,
+        price: 135,
+        description: "竜の鱗で作られた鎧。防御力+10"
+    },
+    {
+        id: "ring1",
+        name: "幸運の指輪",
+        slot: "accessory",
+        slotName: "装飾品",
+        icon: "💍",
+        attack: 2,
+        defense: 2,
+        price: 80,
+        description: "攻撃力+2 / 防御力+2"
+    },
+    {
+        id: "ring2",
+        name: "守護の宝珠",
+        slot: "accessory",
+        slotName: "装飾品",
+        icon: "🔮",
+        attack: 4,
+        defense: 5,
+        price: 160,
+        description: "攻撃力+4 / 防御力+5"
+    }
+];
+
+
+/* =========================================
+   ゲームデータ
+========================================= */
+
+function createDefaultState() {
+    return {
+        xp: 0,
+        gold: 60,
+        skillPoints: 0,
+
+        classId: "warrior",
+        classChosen: false,
+
+        quests: [],
+        history: [],
+
+        owned: ["sword1", "armor1"],
+
+        equipped: {
+            weapon: "sword1",
+            armor: "armor1",
+            accessory: null
+        },
+
+        skills: [],
+
+        bossWins: 0,
+        bossHp: 120,
+
+        lastLogin: "",
+        loginStreak: 0
+    };
+}
+
+let state = createDefaultState();
+
+let currentFilter = "all";
+let toastTimer = null;
+let bossTimer = null;
+let pendingLevelUps = 0;
+
+
+/* =========================================
+   HTML部品の取得
+========================================= */
+
+const questInput = document.getElementById("quest-input");
+const difficultyInput = document.getElementById("difficulty");
+const deadlineInput = document.getElementById("deadline");
+
+const addButton = document.getElementById("add-button");
+
+
+/* =========================================
+   保存データの読み込み
+========================================= */
+
+function loadData() {
+
+    try {
+
+        // 新しいセーブデータを優先する
+        let saved = localStorage.getItem(STORAGE_KEY);
+
+        // 前作のデータがあれば読み込む
+        if (!saved) {
+            saved = localStorage.getItem("questMasterRPG");
+        }
+
+        if (!saved) {
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        if (!data || typeof data !== "object") {
+            return;
+        }
+
+        if (Number.isFinite(data.xp) && data.xp >= 0) {
+            state.xp = data.xp;
+        }
+
+        if (Number.isFinite(data.gold) && data.gold >= 0) {
+            state.gold = data.gold;
+        }
+
+        if (
+            Number.isInteger(data.skillPoints) &&
+            data.skillPoints >= 0
+        ) {
+            state.skillPoints = data.skillPoints;
+        } else {
+            // 旧データから移行する場合のスキルポイント
+            state.skillPoints = Math.floor(state.xp / 100);
+        }
+
+        if (jobs[data.classId]) {
+            state.classId = data.classId;
+        }
+
+        state.classChosen =
+            data.classChosen === true ||
+            state.xp > 0;
+
+        if (Array.isArray(data.quests)) {
+
+            state.quests = data.quests.filter(q =>
+                q &&
+                typeof q.id === "string" &&
+                typeof q.name === "string" &&
+                typeof q.completed === "boolean" &&
+                ["easy", "normal", "hard"].includes(q.difficulty) &&
+                (typeof q.deadline === "string" || !q.deadline)
+            ).map(q => ({
+                id: q.id,
+                name: q.name,
+                deadline: q.deadline || "",
+                difficulty: q.difficulty,
+                completed: q.completed,
+                rewardClaimed:
+                    q.rewardClaimed === true || q.completed
+            }));
+        }
+
+        if (Array.isArray(data.history)) {
+
+            state.history = data.history.filter(h =>
+                h &&
+                typeof h.name === "string"
+            ).map(h => ({
+                name: h.name,
+                xp: Number.isFinite(h.xp) ? h.xp :
+                    Number.isFinite(h.reward) ? h.reward : 0,
+                gold: Number.isFinite(h.gold) ? h.gold : 0,
+                date: typeof h.date === "string" ? h.date : ""
+            })).slice(0, 40);
+        }
+
+        const validIds = equipment.map(item => item.id);
+
+        if (Array.isArray(data.owned)) {
+
+            state.owned = data.owned.filter(id =>
+                validIds.includes(id)
+            );
+
+            if (!state.owned.includes("sword1")) {
+                state.owned.push("sword1");
+            }
+
+            if (!state.owned.includes("armor1")) {
+                state.owned.push("armor1");
+            }
+        }
+
+        if (data.equipped && typeof data.equipped === "object") {
+
+            ["weapon", "armor", "accessory"].forEach(slot => {
+
+                const id = data.equipped[slot];
+
+                const item = equipment.find(e =>
+                    e.id === id && e.slot === slot
+                );
+
+                if (item && state.owned.includes(id)) {
+                    state.equipped[slot] = id;
+                }
+            });
+        }
+
+        const allSkillIds = Object.values(skillTrees)
+            .flat()
+            .map(skill => skill.id);
+
+        if (Array.isArray(data.skills)) {
+            state.skills = data.skills.filter(id =>
+                allSkillIds.includes(id)
+            );
+        }
+
+        if (
+            Number.isInteger(data.bossWins) &&
+            data.bossWins >= 0
+        ) {
+            state.bossWins = data.bossWins;
+        }
+
+        if (
+            typeof data.lastLogin === "string"
+        ) {
+            state.lastLogin = data.lastLogin;
+        }
+
+        if (
+            Number.isInteger(data.loginStreak) &&
+            data.loginStreak >= 0
+        ) {
+            state.loginStreak = data.loginStreak;
+        }
+
+        state.bossHp = getBossMaxHp();
+
+        if (
+            Number.isFinite(data.bossHp) &&
+            data.bossHp > 0
+        ) {
+            state.bossHp = Math.min(data.bossHp, getBossMaxHp());
+        }
+
+    } catch (error) {
+
+        console.log("保存データを読み込めませんでした。");
+
+    }
+}
+
+
+/* =========================================
+   データの保存
+========================================= */
+
+function saveData() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+
+    } catch (error) {
+
+        showToast("保存に失敗しました。ブラウザの設定を確認してください。");
+
+    }
+}
+
+
+/* =========================================
+   通知
+========================================= */
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2600);
+}
+
+
+/* =========================================
+   日付の計算
+========================================= */
+
+function getToday() {
+
+    const d = new Date();
+
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function getYesterday() {
+
+    const d = new Date();
+
+    d.setDate(d.getDate() - 1);
+
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function getDaysLeft(date) {
+
+    const parts1 = getToday().split("-").map(Number);
+    const parts2 = date.split("-").map(Number);
+
+    const today = Date.UTC(
+        parts1[0], parts1[1] - 1, parts1[2]
+    );
+
+    const target = Date.UTC(
+        parts2[0], parts2[1] - 1, parts2[2]
+    );
+
+    return Math.round((target - today) / 86400000);
+}
+
+
+/* =========================================
+   レベルと経験値
+========================================= */
+
+function getLevel() {
+    return Math.floor(state.xp / 100) + 1;
+}
+
+function getExpProgress() {
+    return state.xp % 100;
+}
+
+// 経験値を増加させる
+function gainXP(amount) {
+
+    const oldLevel = getLevel();
+
+    state.xp += amount;
+
+    const newLevel = getLevel();
+
+    const levelsGained = newLevel - oldLevel;
+
+    if (levelsGained > 0) {
+
+        // レベルアップごとにスキルポイントを獲得
+        state.skillPoints += levelsGained;
+
+        pendingLevelUps += levelsGained;
+    }
+
+    return levelsGained;
+}
+
+// レベルアップ演出を予約する
+function scheduleLevelUp() {
+
+    if (pendingLevelUps <= 0) {
+        return;
+    }
+
+    const count = pendingLevelUps;
+    pendingLevelUps = 0;
+
+    const level = getLevel();
+
+    setTimeout(() => {
+        showLevelUp(level, count);
+    }, 850);
+}
+
+
+/* =========================================
+   職業と能力値
+========================================= */
+
+// 現在の職業データ
+function getJob() {
+    return jobs[state.classId] || jobs.warrior;
+}
+
+// 装備品を取得
+function getGear(id) {
+    return equipment.find(item => item.id === id) || null;
+}
+
+// 現在の装備品
+function getEquipped(slot) {
+    return getGear(state.equipped[slot]);
+}
+
+// 現在のスキル一覧
+function getCurrentSkills() {
+    return skillTrees[state.classId] || [];
+}
+
+// 能力値の計算
+function getPlayerStats() {
+
+    const job = getJob();
+
+    let attack = 5 + job.attack;
+    let defense = 3 + job.defense;
+
+    // 装備品の能力値
+    ["weapon", "armor", "accessory"].forEach(slot => {
+
+        const item = getEquipped(slot);
+
+        if (item) {
+            attack += item.attack;
+            defense += item.defense;
+        }
+    });
+
+    // 習得したスキルの能力値
+    getCurrentSkills().forEach(skill => {
+
+        if (state.skills.includes(skill.id)) {
+            attack += skill.attack;
+            defense += skill.defense;
+        }
+    });
+
+    return {
+        attack: attack,
+        defense: defense
+    };
+}
+
+
+/* =========================================
+   プレイヤー画面
+========================================= */
+
+function renderStatus() {
+
+    const level = getLevel();
+    const exp = getExpProgress();
+    const stats = getPlayerStats();
+
+    document.getElementById("level").textContent =
+        "Lv." + level;
+
+    document.getElementById("exp-fill").style.width =
+        exp + "%";
+
+    document.getElementById("exp-info").textContent =
+        exp + " / 100 XP　次のレベルまで " +
+        (100 - exp) + " XP";
+
+    document.getElementById("attack").textContent =
+        stats.attack;
+
+    document.getElementById("defense").textContent =
+        stats.defense;
+
+    document.getElementById("gold").textContent =
+        state.gold;
+
+    document.getElementById("skill-points").textContent =
+        state.skillPoints;
+
+    const titles = [
+        "見習い冒険者",
+        "駆け出しの冒険者",
+        "熟練の冒険者",
+        "百戦錬磨の勇者",
+        "伝説の英雄",
+        "世界を救う者"
+    ];
+
+    const titleIndex = Math.min(
+        Math.floor((level - 1) / 5),
+        titles.length - 1
+    );
+
+    document.getElementById("hero-job").textContent =
+        getJob().name;
+
+    document.getElementById("hero-title").textContent =
+        titles[titleIndex];
+
+    document.getElementById("hero-symbol").textContent =
+        getJob().symbol;
+
+    document.getElementById("status-message").textContent =
+        "称号：" + titles[titleIndex] +
+        "。クエストを達成して成長しよう！";
+
+    const weapon = getEquipped("weapon");
+    const armor = getEquipped("armor");
+    const accessory = getEquipped("accessory");
+
+    document.getElementById("weapon-badge").textContent =
+        "⚔ " + (weapon ? weapon.name : "未装備");
+
+    document.getElementById("armor-badge").textContent =
+        "🛡 " + (armor ? armor.name : "未装備");
+
+    document.getElementById("accessory-badge").textContent =
+        "💍 " + (accessory ? accessory.name : "未装備");
+}
+
+
+/* =========================================
+   職業選択
+========================================= */
+
+function renderJobs() {
+
+    const area = document.getElementById("job-grid");
+
+    area.innerHTML = "";
+
+    Object.entries(jobs).forEach(([id, job]) => {
+
+        const card = document.createElement("div");
+
+        card.className = "job-card";
+
+        if (id === state.classId) {
+            card.classList.add("selected");
+        }
+
+        const icon = document.createElement("div");
+        icon.className = "job-icon";
+        icon.textContent = job.icon;
+
+        const name = document.createElement("div");
+        name.className = "job-name";
+        name.textContent = job.name;
+
+        const description = document.createElement("div");
+        description.className = "job-description";
+        description.textContent = job.description;
+
+        const stats = document.createElement("div");
+        stats.className = "job-description";
+        stats.textContent = job.bonus;
+
+        const selectButton = document.createElement("button");
+
+        selectButton.textContent =
+            id === state.classId ? "選択中" : "候補にする";
+
+        selectButton.disabled = id === state.classId;
+
+        selectButton.addEventListener("click", () => {
+
+            document.getElementById("job-select").value = id;
+
+        });
+
+        card.appendChild(icon);
+        card.appendChild(name);
+        card.appendChild(description);
+        card.appendChild(stats);
+        card.appendChild(selectButton);
+
+        area.appendChild(card);
+    });
+
+    // 職業選択欄を作成
+    const panel = document.getElementById("job-grid");
+
+    if (!document.getElementById("job-select")) {
+
+        const select = document.createElement("select");
+
+        select.id = "job-select";
+        select.setAttribute("aria-label", "変更する職業");
+
+        Object.entries(jobs).forEach(([id, job]) => {
+
+            const option = document.createElement("option");
+
+            option.value = id;
+            option.textContent = job.name;
+
+            select.appendChild(option);
+        });
+
+        select.value = state.classId;
+
+        panel.after(select);
+
+        select.style.marginTop = "12px";
+    }
+
+    document.getElementById("job-select").value =
+        state.classId;
+
+    document.getElementById("change-job-button").textContent =
+        state.classChosen
+            ? "職業を変更する（100 G）"
+            : "この職業で冒険を始める（無料）";
+}
+
+function changeJob() {
+
+    const selected = document.getElementById("job-select").value;
+
+    if (!jobs[selected]) return;
+
+    if (selected === state.classId) {
+        showToast("すでに選択している職業です。");
+        return;
+    }
+
+    if (state.classChosen && state.gold < 100) {
+        showToast("職業変更には100ゴールド必要です。");
+        return;
+    }
+
+    if (state.classChosen) {
+        state.gold -= 100;
+    }
+
+    state.classId = selected;
+    state.classChosen = true;
+
+    saveData();
+    renderAll();
+
+    showToast(getJob().name + "に転職しました！");
+}
+
+document.getElementById("change-job-button")
+    .addEventListener("click", changeJob);
+
+
+/* =========================================
+   デイリーログイン
+========================================= */
+
+// 次回報酬を計算
+function getLoginReward(streak) {
+
+    const bonusDays = Math.min(Math.max(streak - 1, 0), 6);
+
+    return {
+        xp: 10 + bonusDays * 2,
+        gold: 20 + bonusDays * 5
+    };
+}
+
+function getNextLoginStreak() {
+
+    if (state.lastLogin === getToday()) {
+        return state.loginStreak;
+    }
+
+    if (state.lastLogin === getYesterday()) {
+        return state.loginStreak + 1;
+    }
+
+    return 1;
+}
+
+function renderLogin() {
+
+    const streak = getNextLoginStreak();
+
+    const reward = getLoginReward(streak);
+
+    document.getElementById("login-streak").textContent =
+        state.loginStreak + " DAYS";
+
+    document.getElementById("login-preview").textContent =
+        "⭐ +" + reward.xp + " XP　💰 +" +
+        reward.gold + " G";
+
+    const button = document.getElementById("login-button");
+
+    if (state.lastLogin === getToday()) {
+
+        button.textContent = "✓ 本日の報酬は受け取り済み";
+        button.classList.add("claimed");
+        button.disabled = true;
+
+        document.getElementById("login-message").textContent =
+            "今日のログインボーナスは受け取り済みです。";
+
+    } else {
+
+        button.textContent = "🎁 ログインボーナスを受け取る";
+        button.classList.remove("claimed");
+        button.disabled = false;
+
+        document.getElementById("login-message").textContent =
+            "受け取り予定：" + streak +
+            "日目の連続ログイン報酬！";
+    }
+}
+
+function claimLoginBonus() {
+
+    if (state.lastLogin === getToday()) {
+        showToast("本日の報酬は受け取り済みです。");
+        return;
+    }
+
+    const streak = getNextLoginStreak();
+    const reward = getLoginReward(streak);
+
+    const oldLevel = getLevel();
+
+    state.loginStreak = streak;
+    state.lastLogin = getToday();
+
+    gainXP(reward.xp);
+
+    state.gold += reward.gold;
+
+    state.history.unshift({
+        name: "デイリーログインボーナス",
+        xp: reward.xp,
+        gold: reward.gold,
+        date: getToday()
+    });
+
+    state.history = state.history.slice(0, 40);
+
+    saveData();
+    renderAll();
+
+    showToast(
+        "ログイン報酬獲得！ +" +
+        reward.xp + " XP / +" +
+        reward.gold + " G"
+    );
+
+    if (getLevel() > oldLevel) {
+        scheduleLevelUp();
+    }
+}
+
+document.getElementById("login-button")
+    .addEventListener("click", claimLoginBonus);
+
+
+/* =========================================
+   スキルツリー
+========================================= */
+
+function renderSkills() {
+
+    const area = document.getElementById("skill-tree");
+
+    area.innerHTML = "";
+
+    document.getElementById("skill-points-large").textContent =
+        state.skillPoints + " SP";
+
+    document.getElementById("skill-description").textContent =
+        getJob().name + "専用スキル。レベルアップでスキルポイントを獲得できます。";
+
+    getCurrentSkills().forEach(skill => {
+
+        const learned = state.skills.includes(skill.id);
+
+        const unlocked = skill.requires.every(id =>
+            state.skills.includes(id)
+        );
+
+        const canBuy =
+            !learned &&
+            unlocked &&
+            state.skillPoints >= skill.cost;
+
+        const card = document.createElement("div");
+        card.className = "skill-card";
+
+        if (learned) {
+            card.classList.add("learned");
+        }
+
+        if (!unlocked) {
+            card.classList.add("locked");
+        }
+
+        const top = document.createElement("div");
+        top.className = "skill-top";
+
+        const icon = document.createElement("div");
+        icon.className = "skill-icon";
+        icon.textContent = skill.icon;
+
+        const info = document.createElement("div");
+        info.className = "skill-info";
+
+        const name = document.createElement("div");
+        name.className = "skill-name";
+        name.textContent = skill.name;
+
+        const description = document.createElement("div");
+        description.className = "skill-description";
+        description.textContent = skill.description;
+
+        if (!unlocked) {
+            description.textContent += "（前提スキルが必要）";
+        }
+
+        const bottom = document.createElement("div");
+        bottom.className = "skill-bottom";
+
+        const cost = document.createElement("div");
+        cost.className = "skill-cost";
+        cost.textContent = skill.cost + " SP";
+
+        const button = document.createElement("button");
+
+        if (learned) {
+
+            button.textContent = "習得済み";
+            button.disabled = true;
+
+        } else if (!unlocked) {
+
+            button.textContent = "ロック中";
+            button.disabled = true;
+
+        } else if (canBuy) {
+
+            button.textContent = "習得する";
+
+            button.addEventListener("click", () => {
+                learnSkill(skill.id);
+            });
+
+        } else {
+
+            button.textContent = "SP不足";
+            button.disabled = true;
+        }
+
+        info.appendChild(name);
+        info.appendChild(description);
+
+        top.appendChild(icon);
+        top.appendChild(info);
+
+        bottom.appendChild(cost);
+        bottom.appendChild(button);
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+
+        area.appendChild(card);
+    });
+}
+
+function learnSkill(id) {
+
+    const skill = getCurrentSkills().find(s => s.id === id);
+
+    if (!skill) return;
+
+    if (state.skills.includes(id)) {
+        return;
+    }
+
+    const unlocked = skill.requires.every(req =>
+        state.skills.includes(req)
+    );
+
+    if (!unlocked) {
+        showToast("前提スキルを先に習得してください。");
+        return;
+    }
+
+    if (state.skillPoints < skill.cost) {
+        showToast("スキルポイントが足りません。");
+        return;
+    }
+
+    state.skillPoints -= skill.cost;
+    state.skills.push(id);
+
+    saveData();
+    renderAll();
+
+    showToast(skill.name + "を習得しました！");
+}
+
+
+/* =========================================
+   期限
+========================================= */
+
+function createDeadlineLabel(date) {
+
+    const span = document.createElement("span");
+
+    if (!date) {
+        span.textContent = "期限：未設定";
+        return span;
+    }
+
+    const days = getDaysLeft(date);
+
+    if (days < 0) {
+
+        span.textContent = "⚠ 期限切れ：" + date;
+        span.className = "deadline-danger";
+
+    } else if (days === 0) {
+
+        span.textContent = "⚠ 今日が期限！";
+        span.className = "deadline-danger";
+
+    } else if (days <= 3) {
+
+        span.textContent = "！ あと" + days + "日";
+        span.className = "deadline-near";
+
+    } else {
+
+        span.textContent = "期限：" + date +
+            "（あと" + days + "日）";
+
+        span.className = "deadline-safe";
+    }
+
+    return span;
+}
+
+
+/* =========================================
+   クエスト
+========================================= */
+
+function addQuest() {
+
+    const name = questInput.value.trim();
+
+    if (!name) {
+        showToast("クエスト名を入力してください。");
+        questInput.focus();
+        return;
+    }
+
+    state.quests.push({
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2),
+
+        name: name,
+        difficulty: difficultyInput.value,
+        deadline: deadlineInput.value,
+        completed: false,
+        rewardClaimed: false
+    });
+
+    questInput.value = "";
+    deadlineInput.value = "";
+    difficultyInput.value = "normal";
+
+    saveData();
+    renderAll();
+
+    questInput.focus();
+
+    showToast("クエストを受注しました！");
+}
+
+addButton.addEventListener("click", addQuest);
+
+questInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        addQuest();
+    }
+});
+
+// クエスト一覧
+function renderQuests() {
+
+    const list = document.getElementById("quest-list");
+    const empty = document.getElementById("quest-empty");
+
+    list.innerHTML = "";
+
+    let visible = state.quests.filter(q => {
+
+        if (currentFilter === "active") {
+            return !q.completed;
+        }
+
+        if (currentFilter === "completed") {
+            return q.completed;
+        }
+
+        return true;
+    });
+
+    // 未完了、期限の近い順に並べる
+    visible.sort((a, b) => {
+
+        if (a.completed !== b.completed) {
+            return a.completed ? 1 : -1;
+        }
+
+        if (!a.deadline) return 1;
+        if (!b.deadline) return -1;
+
+        return a.deadline.localeCompare(b.deadline);
+    });
+
+    empty.style.display =
+        visible.length === 0 ? "block" : "none";
+
+    visible.forEach(q => {
+
+        const card = document.createElement("div");
+        card.className = "quest-card";
+
+        if (q.completed) {
+            card.classList.add("done");
+        }
+
+        const row = document.createElement("div");
+        row.className = "quest-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "quest-check";
+        checkbox.checked = q.completed;
+
+        checkbox.setAttribute(
+            "aria-label",
+            q.name + "を達成済みにする"
+        );
+
+        checkbox.addEventListener("change", () => {
+            toggleQuest(q.id, checkbox.checked);
+        });
+
+        const content = document.createElement("div");
+        content.className = "quest-content";
+
+        const name = document.createElement("div");
+        name.className = "quest-name";
+        name.textContent = q.name;
+
+        const meta = document.createElement("div");
+        meta.className = "quest-meta";
+
+        const difficulty = document.createElement("span");
+        difficulty.className =
+            "difficulty-" + q.difficulty;
+
+        difficulty.textContent =
+            rewards[q.difficulty].name;
+
+        const deadline = createDeadlineLabel(q.deadline);
+
+        if (q.completed) {
+            deadline.textContent = q.deadline
+                ? "期限：" + q.deadline
+                : "期限：未設定";
+
+            deadline.className = "";
+        }
+
+        meta.appendChild(difficulty);
+        meta.appendChild(document.createElement("br"));
+        meta.appendChild(deadline);
+
+        const reward = document.createElement("div");
+        reward.className = "reward-tag";
+
+        const r = rewards[q.difficulty];
+
+        reward.textContent =
+            "⭐ " + r.xp + " XP　💰 " +
+            r.gold + " G　⚔ +" + r.damage + " BOSS DMG";
+
+        if (q.rewardClaimed) {
+            reward.textContent += "　報酬受取済み";
+        }
+
+        content.appendChild(name);
+        content.appendChild(meta);
+        content.appendChild(reward);
+
+        row.appendChild(checkbox);
+        row.appendChild(content);
+
+        const actions = document.createElement("div");
+        actions.className = "quest-actions";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "削除";
+
+        deleteButton.addEventListener("click", () => {
+
+            if (!confirm("このクエストを削除しますか？")) {
+                return;
+            }
+
+            state.quests = state.quests.filter(
+                task => task.id !== q.id
+            );
+
+            saveData();
+            renderAll();
+
+            showToast("クエストを削除しました。");
+        });
+
+        actions.appendChild(deleteButton);
+
+        card.appendChild(row);
+        card.appendChild(actions);
+
+        list.appendChild(card);
+    });
+}
+
+
+// クエスト達成
+function toggleQuest(id, checked) {
+
+    const q = state.quests.find(task => task.id === id);
+
+    if (!q) return;
+
+    if (checked && !q.completed) {
+
+        q.completed = true;
+
+        if (!q.rewardClaimed) {
+
+            const reward = rewards[q.difficulty];
+
+            // 経験値・ゴールドを獲得
+            gainXP(reward.xp);
+            state.gold += reward.gold;
+
+            q.rewardClaimed = true;
+
+            state.history.unshift({
+                name: q.name,
+                xp: reward.xp,
+                gold: reward.gold,
+                date: getToday()
+            });
+
+            state.history = state.history.slice(0, 40);
+
+            // ボスへの攻撃
+            const stats = getPlayerStats();
+
+            const damage =
+                10 +
+                stats.attack * 3 +
+                reward.damage;
+
+            attackBoss(damage);
+
+            saveData();
+            renderAll();
+
+            showToast(
+                "クエスト達成！ +" +
+                reward.xp + " XP / +" +
+                reward.gold + " G"
+            );
+
+            scheduleLevelUp();
+
+        } else {
+
+            saveData();
+            renderAll();
+
+            showToast(
+                "達成済みのクエストです。報酬は再獲得できません。"
+            );
+        }
+
+    } else if (!checked && q.completed) {
+
+        q.completed = false;
+
+        saveData();
+        renderAll();
+
+        showToast("未完了に戻しました。獲得報酬は保持されます。");
+    }
+}
+
+
+/* =========================================
+   ボスバトル
+========================================= */
+
+// ボスの最大HP
+function getBossMaxHp() {
+    return 120 + state.bossWins * 35;
+}
+
+// 現在のボス情報
+function getCurrentBoss() {
+
+    return bosses[state.bossWins % bosses.length];
+}
+
+// ボスの表示
+function renderBoss() {
+
+    const boss = getCurrentBoss();
+    const maxHp = getBossMaxHp();
+    const hp = Math.max(0, state.bossHp);
+
+    document.getElementById("boss-icon").textContent =
+        boss.icon;
+
+    document.getElementById("boss-name").textContent =
+        boss.name + "　討伐数 " + state.bossWins;
+
+    document.getElementById("boss-description").textContent =
+        boss.description;
+
+    document.getElementById("boss-hp-fill").style.width =
+        (hp / maxHp * 100) + "%";
+
+    document.getElementById("boss-hp-text").textContent =
+        hp + " / " + maxHp + " HP";
+
+    if (hp > 0) {
+        document.getElementById("boss-message").textContent =
+            "クエストを達成してボスを攻撃しよう！";
+    }
+}
+
+// ボスへの攻撃
+function attackBoss(damage) {
+
+    if (state.bossHp <= 0) return;
+
+    const stage = document.getElementById("boss-stage");
+    const icon = document.getElementById("boss-icon");
+
+    state.bossHp = Math.max(0, state.bossHp - damage);
+
+    icon.classList.remove("hit");
+    void icon.offsetWidth;
+    icon.classList.add("hit");
+
+    // ダメージ表示
+    const damageText = document.createElement("div");
+
+    damageText.className = "damage";
+    damageText.textContent = "-" + damage;
+
+    stage.appendChild(damageText);
+
+    setTimeout(() => damageText.remove(), 1100);
+
+    // 光の粒
+    createParticles(stage, 22);
+
+    renderBoss();
+
+    document.getElementById("boss-message").textContent =
+        "ボスに " + damage + " ダメージ！";
+
+    if (state.bossHp <= 0) {
+        defeatBoss();
+    }
+
+    saveData();
+}
+
+// ボスを倒したとき
+function defeatBoss() {
+
+    clearTimeout(bossTimer);
+
+    const boss = getCurrentBoss();
+
+    const bossXP = 40 + state.bossWins * 5;
+    const bossGold = 35 + state.bossWins * 8;
+
+    // ボス討伐報酬
+    gainXP(bossXP);
+    state.gold += bossGold;
+
+    state.history.unshift({
+        name: boss.name + " 討伐",
+        xp: bossXP,
+        gold: bossGold,
+        date: getToday()
+    });
+
+    state.history = state.history.slice(0, 40);
+
+    document.getElementById("boss-banner")
+        .classList.remove("show");
+
+    void document.getElementById("boss-banner").offsetWidth;
+
+    document.getElementById("boss-banner")
+        .classList.add("show");
+
+    document.getElementById("boss-message").textContent =
+        "BOSS DEFEATED! +" + bossXP +
+        " XP / +" + bossGold + " G";
+
+    document.getElementById("boss-icon").textContent = "✨";
+
+    state.bossWins++;
+
+    saveData();
+    renderAll();
+
+    showToast(
+        "ボス討伐成功！ +" +
+        bossXP + " XP / +" + bossGold + " G"
+    );
+
+    // 次のボスを出現させる
+    bossTimer = setTimeout(() => {
+
+        state.bossHp = getBossMaxHp();
+
+        renderBoss();
+        saveData();
+
+    }, 1800);
+
+    scheduleLevelUp();
+}
+
+// パーティクルを作る
+function createParticles(area, amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.style.left =
+            (30 + Math.random() * 40) + "%";
+
+        particle.style.top =
+            (20 + Math.random() * 60) + "%";
+
+        particle.style.setProperty(
+            "--dx",
+            (Math.random() - .5) * 240 + "px"
+        );
+
+        particle.style.setProperty(
+            "--dy",
+            (Math.random() - .5) * 190 + "px"
+        );
+
+        area.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1000);
+    }
+}
+
+
+/* =========================================
+   レベルアップ演出
+========================================= */
+
+function showLevelUp(level, count) {
+
+    document.getElementById("level-overlay-number").textContent =
+        "Lv." + level;
+
+    document.getElementById("level-overlay-description").textContent =
+        "レベルアップ！ " + count +
+        " レベル上昇しました。スキルポイントを " +
+        count + " SP 獲得！";
+
+    document.getElementById("level-overlay")
+        .classList.add("show");
+
+    const card = document.querySelector(".overlay-card");
+
+    createParticles(card, 28);
+
+    document.getElementById("close-level-overlay").focus();
+}
+
+function closeLevelUp() {
+
+    document.getElementById("level-overlay")
+        .classList.remove("show");
+}
+
+document.getElementById("close-level-overlay")
+    .addEventListener("click", closeLevelUp);
+
+
+/* =========================================
+   装備
+========================================= */
+
+function renderEquipment() {
+
+    const area = document.getElementById("equipment-grid");
+    const inventory = document.getElementById("inventory-list");
+
+    area.innerHTML = "";
+    inventory.innerHTML = "";
+
+    const slots = [
+        { id: "weapon", name: "武器" },
+        { id: "armor", name: "防具" },
+        { id: "accessory", name: "装飾品" }
+    ];
+
+    slots.forEach(slot => {
+
+        const item = getEquipped(slot.id);
+
+        const box = document.createElement("div");
+        box.className = "equipped-box";
+
+        const label = document.createElement("div");
+        label.className = "small-label";
+        label.textContent = slot.name;
+
+        const icon = document.createElement("span");
+        icon.className = "equipped-icon";
+        icon.textContent = item ? item.icon : "－";
+
+        const name = document.createElement("div");
+        name.className = "equipped-name";
+        name.textContent = item ? item.name : "未装備";
+
+        box.appendChild(label);
+        box.appendChild(icon);
+        box.appendChild(name);
+
+        area.appendChild(box);
+    });
+
+    const ownedItems = equipment.filter(item =>
+        state.owned.includes(item.id)
+    );
+
+    if (ownedItems.length === 0) {
+
+        inventory.textContent = "装備品がありません。";
+
+    }
+
+    ownedItems.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const icon = document.createElement("div");
+        icon.className = "item-icon";
+        icon.textContent = item.icon;
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const name = document.createElement("div");
+        name.className = "item-name";
+        name.textContent = item.name;
+
+        const description = document.createElement("div");
+        description.className = "item-description";
+
+        description.textContent =
+            item.description;
+
+        info.appendChild(name);
+        info.appendChild(description);
+
+        const button = document.createElement("button");
+
+        if (state.equipped[item.slot] === item.id) {
+
+            button.textContent = "装備中";
+            button.disabled = true;
+
+        } else {
+
+            button.textContent = "装備する";
+
+            button.addEventListener("click", () => {
+                equipItem(item.id);
+            });
+        }
+
+        row.appendChild(icon);
+        row.appendChild(info);
+        row.appendChild(button);
+
+        inventory.appendChild(row);
+    });
+}
+
+function equipItem(id) {
+
+    const item = getGear(id);
+
+    if (!item || !state.owned.includes(id)) {
+        return;
+    }
+
+    state.equipped[item.slot] = id;
+
+    saveData();
+    renderAll();
+
+    showToast(item.name + "を装備しました！");
+}
+
+
+/* =========================================
+   ショップ
+========================================= */
+
+function renderShop() {
+
+    const shop = document.getElementById("shop-grid");
+
+    shop.innerHTML = "";
+
+    equipment.filter(item => item.price > 0)
+        .forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "shop-card";
+
+        const icon = document.createElement("div");
+        icon.className = "shop-icon";
+        icon.textContent = item.icon;
+
+        const name = document.createElement("div");
+        name.className = "shop-name";
+        name.textContent = item.name;
+
+        const description = document.createElement("div");
+        description.className = "shop-description";
+
+        description.textContent =
+            item.slotName +
+            " / 攻撃+" + item.attack +
+            " / 防御+" + item.defense;
+
+        const price = document.createElement("div");
+        price.className = "shop-price";
+        price.textContent = "💰 " + item.price + " G";
+
+        const button = document.createElement("button");
+
+        if (state.owned.includes(item.id)) {
+
+            button.textContent = "購入済み";
+            button.disabled = true;
+
+        } else if (state.gold < item.price) {
+
+            button.textContent = "ゴールド不足";
+            button.disabled = true;
+
+        } else {
+
+            button.textContent = "購入する";
+
+            button.addEventListener("click", () => {
+                buyItem(item.id);
+            });
+        }
+
+        card.appendChild(icon);
+        card.appendChild(name);
+        card.appendChild(description);
+        card.appendChild(price);
+        card.appendChild(button);
+
+        shop.appendChild(card);
+    });
+}
+
+function buyItem(id) {
+
+    const item = getGear(id);
+
+    if (!item) return;
+
+    if (state.owned.includes(id)) {
+        showToast("すでに所持しています。");
+        return;
+    }
+
+    if (state.gold < item.price) {
+        showToast("ゴールドが足りません！");
+        return;
+    }
+
+    state.gold -= item.price;
+    state.owned.push(id);
+
+    saveData();
+    renderAll();
+
+    showToast(item.name + "を購入しました！");
+}
+
+
+/* =========================================
+   履歴
+========================================= */
+
+function renderHistory() {
+
+    const area = document.getElementById("history-list");
+
+    area.innerHTML = "";
+
+    if (state.history.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+        empty.textContent = "まだ冒険の記録はありません。";
+
+        area.appendChild(empty);
+
+        return;
+    }
+
+    state.history.forEach(entry => {
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const name = document.createElement("div");
+        name.className = "history-name";
+
+        name.textContent =
+            "🏆 " + entry.name + "　" + entry.date;
+
+        const reward = document.createElement("div");
+        reward.className = "history-reward";
+
+        reward.textContent =
+            "+" + entry.xp + " XP / +" +
+            entry.gold + " G";
+
+        row.appendChild(name);
+        row.appendChild(reward);
+
+        area.appendChild(row);
+    });
+}
+
+
+/* =========================================
+   フィルター
+========================================= */
+
+document.querySelectorAll(".filter-button")
+    .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-button")
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        renderQuests();
+    });
+});
+
+
+/* =========================================
+   全画面の更新
+========================================= */
+
+function renderAll() {
+
+    renderStatus();
+    renderJobs();
+    renderLogin();
+    renderBoss();
+    renderQuests();
+    renderSkills();
+    renderEquipment();
+    renderShop();
+    renderHistory();
+}
+
+
+/* =========================================
+   ゲーム開始
+========================================= */
+
+loadData();
+
+renderAll();
+
+</script>
+
+</body>
+</html>
